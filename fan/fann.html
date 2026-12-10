@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>กล่องของขวัญวันครบรอบ 1M 🎁✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (rounded 1M badge), Mali & Kanit (cute Thai handwriting) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kanit:wght@400;500;600&family=Mali:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Pastel Crayon Palette matching reference illustration */
+      --box-sky: #bceaf3;
+      --box-sky-shade: #a6dfeb;
+      --box-lid-sky: #c8f0f7;
+      --ribbon-pink: #ff9ec0;
+      --ribbon-pink-dark: #f282ad;
+      --crayon-outline: #847488;
+      --heart-yellow: #ffe484;
+      --spot-teal: #8cd3df;
+      --cream-paper: #fffdf9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Kanit', sans-serif;
+      /* Soft Pastel Gradient Background (แก้ไขสีพื้นหลังหลักได้ที่บรรทัดนี้ครับ) */
+      background: radial-gradient(circle at 50% 42%, #fff8fb 0%, #ffeef6 42%, #e8f5ff 100%);
+      color: #5c4d5e;
+      user-select: none;
+    }
+
+    .font-mali {
+      font-family: 'Mali', cursive;
+    }
+
+    .font-badge {
+      font-family: 'Fredoka', 'Kanit', sans-serif;
+    }
+
+    /* HTML5 Twinkling Pastel Sparkles Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container for Random Popping "1M ♡" Floating Badges */
+    #floating-badges-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    @keyframes popAndFloatBadge {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.15) rotate(var(--tilt-start));
+      }
+      18% {
+        opacity: 1;
+        transform: translate(-50%, -58%) scale(1.18) rotate(var(--tilt-end));
+      }
+      32% {
+        opacity: 1;
+        transform: translate(-50%, -64%) scale(0.96) rotate(var(--tilt-end));
+      }
+      45% {
+        opacity: 1;
+        transform: translate(-50%, -70%) scale(1.03) rotate(var(--tilt-end));
+      }
+      78% {
+        opacity: 0.92;
+        transform: translate(-50%, -95%) scale(1) rotate(var(--tilt-end));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -125%) scale(0.88) rotate(var(--tilt-end));
+      }
+    }
+
+    .floating-1m-badge {
+      position: absolute;
+      font-family: 'Fredoka', 'Kanit', sans-serif;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--badge-fill, #ff9ec0);
+      -webkit-text-stroke: 2.5px #847488;
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 rgba(132, 116, 136, 0.35), 0 6px 14px rgba(255, 158, 192, 0.28);
+      animation: popAndFloatBadge var(--float-dur, 3.4s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Soft Glow behind the 3D Gift Box */
+    .box-aura {
+      position: fixed;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 182, 209, 0.36) 50%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+      z-index: 1;
+      transition: all 0.8s ease;
+    }
+
+    /* ==========================================================================
+       TRUE 3D CSS PASTEL CRAYON GIFT BOX
+       ========================================================================== */
+    .scene-3d {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      z-index: 10;
+      touch-action: none;
+      cursor: grab;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .scene-3d:active {
+      cursor: grabbing;
+    }
+
+    /* Shift box gently down-back when anniversary card appears so both look balanced */
+    .scene-3d.opened-backdrop {
+      transform: translateY(160px) scale(0.75);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .box-pivot {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      transform-style: preserve-3d;
+    }
+
+    /* Gentle idle floating bob & wobble */
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px) rotateZ(-1.2deg); }
+      50% { transform: translateY(-10px) rotateZ(1.2deg); }
+    }
+
+    .box-float-wrapper {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: idleBob 3.4s ease-in-out infinite;
+    }
+
+    /* Step 1: Excited Wiggle before unwrapping */
+    @keyframes excitedWiggle {
+      0%, 100% { transform: rotateZ(0deg) scale(1); }
+      15% { transform: rotateZ(-6deg) scale(1.03); }
+      30% { transform: rotateZ(6deg) scale(1.04); }
+      45% { transform: rotateZ(-5deg) scale(1.03); }
+      60% { transform: rotateZ(5deg) scale(1.04); }
+      75% { transform: rotateZ(-3deg) scale(1.02); }
+    }
+
+    .is-wiggling .box-float-wrapper {
+      animation: excitedWiggle 0.75s ease-in-out;
+    }
+
+    /* Crayon-textured pastel cyan-blue box faces */
+    .crayon-box-face {
+      position: absolute;
+      width: 200px;
+      height: 176px;
+      left: 5px;
+      top: 34px;
+      background-color: var(--box-sky);
+      border: 4px solid var(--crayon-outline);
+      border-radius: 10px;
+      box-shadow: inset 0 0 18px rgba(140, 211, 223, 0.45);
+      backface-visibility: visible;
+      overflow: hidden;
+    }
+
+    .pattern-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Box Body 3D Faces (200x176, half-depth = 100px) */
+    .face-front  { transform: translateZ(100px); }
+    .face-back   { transform: rotateY(180deg) translateZ(100px); background-color: var(--box-sky-shade); }
+    .face-right  { transform: rotateY(90deg) translateZ(100px); background-color: var(--box-sky-shade); }
+    .face-left   { transform: rotateY(-90deg) translateZ(100px); background-color: var(--box-sky-shade); }
+    .face-bottom {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      left: 5px;
+      top: 10px;
+      background-color: #9dd9e6;
+      border: 4px solid var(--crayon-outline);
+      border-radius: 10px;
+      transform: rotateX(-90deg) translateZ(100px);
+      box-shadow: 0 25px 45px rgba(132, 116, 136, 0.25);
+    }
+
+    /* Inner Warm Golden-Pink Glow & Light Rays when Lid Opens (Step 2) */
+    .box-inner-glow {
+      position: absolute;
+      width: 192px;
+      height: 192px;
+      left: 9px;
+      top: -60px;
+      border-radius: 14px;
+      background: radial-gradient(circle, #fffbe6 0%, #ffd6e7 55%, rgba(255, 182, 209, 0) 100%);
+      transform: rotateX(90deg) translateZ(-2px);
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      pointer-events: none;
+      box-shadow: 0 0 55px 22px rgba(255, 224, 130, 0.82);
+    }
+
+    .lid-open .box-inner-glow {
+      opacity: 1;
+      transform: rotateX(90deg) translateZ(8px) scale(1.14);
+    }
+
+    /* Upward Light Rays Cone emerging from open box */
+    .box-light-rays {
+      position: absolute;
+      width: 220px;
+      height: 170px;
+      left: -5px;
+      top: -120px;
+      background: linear-gradient(to top, rgba(255, 243, 184, 0.78) 0%, rgba(255, 182, 209, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
+      clip-path: polygon(18% 100%, 82% 100%, 100% 0%, 0% 0%);
+      opacity: 0;
+      transform: scaleY(0.3);
+      transform-origin: bottom center;
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .lid-open .box-light-rays {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    /* Vertical Pink Crayon Ribbons on Box Sides */
+    .side-ribbon {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 50%;
+      width: 40px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff9ec0,
+        #ff9ec0 6px,
+        #ffaac8 6px,
+        #ffaac8 12px
+      );
+      border-left: 3.5px solid var(--crayon-outline);
+      border-right: 3.5px solid var(--crayon-outline);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+      transform-origin: bottom center;
+    }
+
+    /* Step 1: Ribbons peel away outward and fade */
+    .ribbons-peeled .face-front .side-ribbon,
+    .ribbons-peeled .face-back .side-ribbon,
+    .ribbons-peeled .face-left .side-ribbon,
+    .ribbons-peeled .face-right .side-ribbon {
+      transform: translateX(-50%) rotateX(-75deg) translateY(35px);
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       3D BOX LID (Overhanging pastel sky-blue lid)
+       ========================================================================== */
+    .lid-assembly {
+      position: absolute;
+      width: 218px;
+      height: 44px;
+      left: -4px;
+      top: 4px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 100% -108px;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    /* Step 2: Lid lifts and tilts open backward */
+    .lid-open .lid-assembly {
+      transform: translateY(-96px) translateZ(-36px) rotateX(68deg);
+    }
+
+    .lid-face {
+      position: absolute;
+      width: 218px;
+      height: 44px;
+      background-color: var(--box-lid-sky);
+      border: 4px solid var(--crayon-outline);
+      border-radius: 8px;
+      box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.55);
+    }
+
+    .lid-front  { transform: translateZ(109px); }
+    .lid-back   { transform: rotateY(180deg) translateZ(109px); }
+    .lid-right  { transform: rotateY(90deg) translateZ(109px); }
+    .lid-left   { transform: rotateY(-90deg) translateZ(109px); }
+
+    .lid-top {
+      position: absolute;
+      width: 218px;
+      height: 218px;
+      left: 0;
+      top: -87px;
+      background-color: #d6f4f9;
+      border: 4px solid var(--crayon-outline);
+      border-radius: 10px;
+      transform: rotateX(90deg) translateZ(22px);
+    }
+
+    /* Cross Ribbons on Lid */
+    .lid-side-ribbon {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 50%;
+      width: 42px;
+      transform: translateX(-50%);
+      background-color: var(--ribbon-pink);
+      border-left: 3.5px solid var(--crayon-outline);
+      border-right: 3.5px solid var(--crayon-outline);
+      transition: opacity 0.45s ease;
+    }
+
+    .lid-top-ribbon-v {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 50%;
+      width: 42px;
+      transform: translateX(-50%);
+      background-color: var(--ribbon-pink);
+      border-left: 3.5px solid var(--crayon-outline);
+      border-right: 3.5px solid var(--crayon-outline);
+      transition: opacity 0.45s ease;
+    }
+
+    .lid-top-ribbon-h {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 42px;
+      transform: translateY(-50%);
+      background-color: var(--ribbon-pink);
+      border-top: 3.5px solid var(--crayon-outline);
+      border-bottom: 3.5px solid var(--crayon-outline);
+      transition: opacity 0.45s ease;
+    }
+
+    .ribbons-peeled .lid-side-ribbon,
+    .ribbons-peeled .lid-top-ribbon-v,
+    .ribbons-peeled .lid-top-ribbon-h {
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       LARGE PASTEL PINK 3D CRAYON BOW ON TOP
+       ========================================================================== */
+    .bow-3d-group {
+      position: absolute;
+      width: 170px;
+      height: 85px;
+      left: 24px;
+      top: -66px;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+      pointer-events: none;
+    }
+
+    /* Step 1: Large pink 3D bow unties and floats upward */
+    .bow-untied .bow-3d-group {
+      transform: translateY(-135px) scale(1.18) rotateZ(12deg);
+      opacity: 0;
+    }
+
+    .bow-plane-1 {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(0deg);
+    }
+
+    .bow-plane-2 {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(90deg);
+    }
+
+    /* ==========================================================================
+       BUTTONS, CARDS & ENVELOPE STYLING
+       ========================================================================== */
+    @keyframes cuteBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .btn-unwrap {
+      animation: cuteBounce 2.2s infinite ease-in-out;
+      background: linear-gradient(135deg, #ff9ec0 0%, #ffb5d0 50%, #f98db6 100%);
+      border: 3px solid var(--crayon-outline);
+      box-shadow: 0 6px 0 var(--crayon-outline), 0 12px 24px rgba(255, 142, 182, 0.4);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(132, 116, 136, 0.55);
+    }
+
+    .btn-unwrap:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-unwrap:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--crayon-outline), 0 6px 12px rgba(255, 142, 182, 0.35);
+    }
+
+    /* Pastel Crayon Card Frame */
+    .pastel-card {
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(12px);
+      border: 3.5px solid var(--crayon-outline);
+      box-shadow: 0 8px 0 rgba(132, 116, 136, 0.25), 0 20px 45px rgba(180, 150, 190, 0.32);
+    }
+
+    /* Envelope Flap 3D */
+    .envelope-box {
+      perspective: 900px;
+    }
+
+    .envelope-flap-top {
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-opening .envelope-flap-top {
+      transform: rotateX(180deg);
+    }
+
+    /* Heart burst particles */
+    @keyframes heartPopOut {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    .burst-particle {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      pointer-events: none;
+      z-index: 25;
+      animation: heartPopOut 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom cute scrollbar for letter */
+    .cute-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cute-scroll::-webkit-scrollbar-track {
+      background: #fff0f5;
+      border-radius: 99px;
+    }
+    .cute-scroll::-webkit-scrollbar-thumb {
+      background: #ff9ec0;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Pattern Definition for Leopard-Heart & Mini-Bow Crayon Texture -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <pattern id="pastel-leopard-hearts" x="0" y="0" width="96" height="96" patternUnits="userSpaceOnUse">
+        <!-- Soft Pastel Yellow Heart with Teal Crayon Ring -->
+        <path d="M22,20 C17,12 6,15 8,24 C10,32 22,39 22,39 C22,39 34,32 36,24 C38,15 27,12 22,20 Z"
+              fill="#ffe484" stroke="#8ad3df" stroke-width="4.5" stroke-linejoin="round" />
+        <!-- Cute Pastel Pink Mini-Bow -->
+        <g transform="translate(56, 14) rotate(-14)">
+          <path d="M12,12 C3,4 1,20 12,14 Z" fill="#ff9ec0" stroke="#8ad3df" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M18,12 C27,4 29,20 18,14 Z" fill="#ff9ec0" stroke="#8ad3df" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="15" cy="13" r="4" fill="#ff9ec0" stroke="#8ad3df" stroke-width="2.5"/>
+        </g>
+        <!-- Pastel Pink Heart with Teal Crayon Outline -->
+        <path d="M68,58 C64,51 54,53 56,61 C58,68 68,74 68,74 C68,74 78,68 80,61 C82,53 72,51 68,58 Z"
+              fill="#ff9ec0" stroke="#8ad3df" stroke-width="4.5" stroke-linejoin="round" />
+        <!-- Small Pastel Yellow Heart -->
+        <path d="M26,68 C23,63 16,65 18,70 C19,75 26,79 26,79 C26,79 33,75 34,70 C36,65 29,63 26,68 Z"
+              fill="#ffe484" stroke="#8ad3df" stroke-width="3.5" stroke-linejoin="round" />
+        <!-- Crayon Leopard Ring Spots -->
+        <path d="M44,42 C41,39 36,41 38,45 C40,48 45,47 44,42 Z" fill="none" stroke="#8ad3df" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M84,28 C81,26 78,29 80,32 C82,34 86,32 84,28 Z" fill="none" stroke="#8ad3df" stroke-width="3" stroke-linecap="round"/>
+        <path d="M10,48 C8,46 5,49 7,52 C9,54 12,51 10,48 Z" fill="none" stroke="#8ad3df" stroke-width="3" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- HTML5 Canvas for Twinkling Pastel Sparkles & Stars -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Layer for Random Popping "1M ♡" Floating Badges -->
+  <div id="floating-badges-layer"></div>
+
+  <!-- Soft Aura Glow Behind Box -->
+  <div id="box-aura" class="box-aura"></div>
+
+  <!-- Top-Left Header (Only Replay Button after unwrapping, completely clean UI) -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between p-4 sm:p-6 pointer-events-none">
+    <div class="pointer-events-auto">
+      <button id="btn-replay" onclick="replayGiftBox()"
+        class="hidden items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-white text-[#6e5d70] border-2 border-[#847488] shadow-[0_3px_0_#847488] active:translate-y-0.5 transition-all cursor-pointer">
+        <span>🔄</span>
+        <span>ดูกล่องอีกครั้ง</span>
+      </button>
+
+      <div id="drag-badge"
+        class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-[#6e5d70] border-2 border-[#847488]/40 backdrop-blur-sm shadow-sm">
+        <span>✨</span>
+        <span>ลากหมุนดูรอบกล่องได้นะ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3D INTERACTIVE PASTEL GIFT BOX STAGE
+       ======================================================================== -->
+  <div id="scene-3d" class="scene-3d">
+    <div id="box-pivot" class="box-pivot">
+      <div id="box-float-wrapper" class="box-float-wrapper">
+
+        <!-- Inner Warm Golden-Pink Glow & Light Rays when Lid Opens -->
+        <div class="box-inner-glow"></div>
+        <div class="box-light-rays"></div>
+
+        <!-- Box Bottom -->
+        <div class="face-bottom"></div>
+
+        <!-- Front Face -->
+        <div class="crayon-box-face face-front">
+          <svg class="pattern-layer"><rect width="100%" height="100%" fill="url(#pastel-leopard-hearts)" /></svg>
+          <div class="side-ribbon"></div>
+        </div>
+
+        <!-- Back Face -->
+        <div class="crayon-box-face face-back">
+          <svg class="pattern-layer"><rect width="100%" height="100%" fill="url(#pastel-leopard-hearts)" /></svg>
+          <div class="side-ribbon"></div>
+        </div>
+
+        <!-- Right Face -->
+        <div class="crayon-box-face face-right">
+          <svg class="pattern-layer"><rect width="100%" height="100%" fill="url(#pastel-leopard-hearts)" /></svg>
+          <div class="side-ribbon"></div>
+        </div>
+
+        <!-- Left Face -->
+        <div class="crayon-box-face face-left">
+          <svg class="pattern-layer"><rect width="100%" height="100%" fill="url(#pastel-leopard-hearts)" /></svg>
+          <div class="side-ribbon"></div>
+        </div>
+
+        <!-- 3D Lid + Large Pastel Pink Crayon Bow -->
+        <div class="lid-assembly">
+          <div class="lid-face lid-front"><div class="lid-side-ribbon"></div></div>
+          <div class="lid-face lid-back"><div class="lid-side-ribbon"></div></div>
+          <div class="lid-face lid-right"><div class="lid-side-ribbon"></div></div>
+          <div class="lid-face lid-left"><div class="lid-side-ribbon"></div></div>
+          <div class="lid-top">
+            <div class="lid-top-ribbon-v"></div>
+            <div class="lid-top-ribbon-h"></div>
+          </div>
+
+          <!-- Large Pastel Pink 3D Bow -->
+          <div class="bow-3d-group">
+            <!-- Plane 1 -->
+            <div class="bow-plane-1">
+              <svg viewBox="0 0 180 95" class="w-full h-full overflow-visible drop-shadow-sm">
+                <path d="M84,66 C56,12 12,18 16,58 C18,78 58,76 84,68 Z"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5.5" stroke-linejoin="round" />
+                <path d="M74,64 C54,32 30,36 32,56 C33,66 56,66 74,64 Z"
+                      fill="#f484ae" stroke="#847488" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M96,66 C124,12 168,18 164,58 C162,78 122,76 96,68 Z"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5.5" stroke-linejoin="round" />
+                <path d="M106,64 C126,32 150,36 148,56 C147,66 124,66 106,64 Z"
+                      fill="#f484ae" stroke="#847488" stroke-width="3.5" stroke-linejoin="round" />
+                <rect x="74" y="50" width="32" height="26" rx="11"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5.5" />
+              </svg>
+            </div>
+            <!-- Plane 2 -->
+            <div class="bow-plane-2">
+              <svg viewBox="0 0 180 95" class="w-full h-full overflow-visible">
+                <path d="M84,66 C58,18 20,22 24,58 C26,76 60,74 84,68 Z"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5" stroke-linejoin="round" />
+                <path d="M96,66 C122,18 160,22 156,58 C154,76 120,74 96,68 Z"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5" stroke-linejoin="round" />
+                <rect x="76" y="52" width="28" height="24" rx="10"
+                      fill="#ff9ec0" stroke="#847488" stroke-width="5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STAGE 1: UNWRAP PROMPT BUTTON (Bottom Center)
+       ======================================================================== -->
+  <div id="stage-prompt" class="fixed bottom-10 sm:bottom-14 left-0 right-0 z-20 flex flex-col items-center justify-center px-4 transition-all duration-500">
+    <p class="font-mali text-sm sm:text-base font-medium text-[#847488] mb-3 bg-white/75 px-4 py-1 rounded-full border border-[#847488]/25">
+      มีของขวัญพิเศษส่งมาให้เธอด้วยนะ 🎀
+    </p>
+    <button onclick="startUnwrapSequence()"
+      class="btn-unwrap px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-mali text-lg sm:text-xl font-bold flex items-center gap-3 cursor-pointer">
+      <span class="text-2xl">🎁</span>
+      <span>แตะเพื่อเปิดของขวัญ</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       STAGE 2: ANNIVERSARY GREETING & INSTANT LOVE ENVELOPE / LETTER
+       ======================================================================== -->
+  <main id="stage-celebration" class="fixed inset-0 z-20 hidden flex-col items-center justify-center p-4 sm:p-6 pointer-events-none opacity-0 transition-opacity duration-700">
+    <div class="w-full max-w-md mx-auto flex flex-col items-center pointer-events-auto -mt-12 sm:-mt-16">
+
+      <!-- Anniversary Header -->
+      <div class="text-center mb-5">
+        <span id="ui-date-badge" class="inline-block font-badge text-xs sm:text-sm font-bold px-4 py-1 rounded-full bg-[#ffe484] text-[#5c4d5e] border-2 border-[#847488] shadow-[0_2px_0_#847488] mb-2.5">
+          ✨ 1 Month Anniversary ✨
+        </span>
+        <h1 id="ui-greeting-title" class="font-mali text-2xl sm:text-4xl font-bold text-[#e85d94] drop-shadow-[0_2px_0_#ffffff]">
+          สุขสันต์วันครบรอบ 1 เดือนนะ ❤️
+        </h1>
+        <p id="ui-sub-greeting" class="font-mali text-sm sm:text-base font-medium text-[#6e5d70] mt-1">
+          ขอบคุณที่เข้ามาเป็นความสุขของกันและกันนะ
+        </p>
+      </div>
+
+      <!-- CLOSED ENVELOPE VIEW -->
+      <div id="envelope-view" onclick="openLoveLetter()"
+        class="envelope-box w-full max-w-sm pastel-card rounded-3xl p-6 sm:p-7 text-center cursor-pointer group hover:-translate-y-1 transition-all duration-300">
+        <!-- Cute Pastel Crayon Envelope SVG -->
+        <div id="envelope-graphic" class="relative w-36 h-24 mx-auto mb-4">
+          <div class="w-full h-full rounded-2xl bg-[#ffe6ef] border-[3.5px] border-[#847488] relative overflow-hidden flex items-end justify-center shadow-inner">
+            <svg viewBox="0 0 144 96" class="w-full h-full">
+              <path d="M0,96 L72,46 L144,96" fill="#ffd4e4" stroke="#847488" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="envelope-flap-top absolute top-0 left-0 right-0 h-14 pointer-events-none">
+            <svg viewBox="0 0 144 56" class="w-full h-full overflow-visible">
+              <path d="M2,2 L72,50 L142,2 Z" fill="#ffb8d2" stroke="#847488" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="72" cy="44" r="13" fill="#ffe484" stroke="#847488" stroke-width="3"/>
+              <text x="72" y="49" text-anchor="middle" font-size="14">❤️</text>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="font-mali text-lg sm:text-xl font-bold text-[#5c4d5e] mb-1">
+          มีจดหมายซ่อนอยู่ในกล่อง 💌
+        </h2>
+        <p class="text-xs sm:text-sm text-[#847488] mb-4">
+          แตะที่ซองจดหมายเพื่อเปิดอ่านข้อความข้างใน
+        </p>
+        <span class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full font-mali text-xs sm:text-sm font-bold bg-[#bceaf3] text-[#5c4d5e] border-2 border-[#847488] shadow-[0_3px_0_#847488] group-hover:bg-[#a6dfeb] transition-colors">
+          <span>เปิดอ่านจดหมาย</span>
+          <span>✨</span>
+        </span>
+      </div>
+
+      <!-- OPENED FULL-TEXT LETTER CARD (Instant full text, NO typewriter, NO sound) -->
+      <div id="letter-view" class="hidden w-full max-w-md pastel-card rounded-3xl p-6 sm:p-8 relative transition-all duration-500">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-[#847488]/30 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎀</span>
+            <h3 id="ui-letter-header" class="font-mali text-base sm:text-lg font-bold text-[#e85d94]">
+              ถึงคนพิเศษของเค้า 💌
+            </h3>
+          </div>
+          <button onclick="closeLoveLetter()" title="พับเก็บใส่ซอง"
+            class="px-3 py-1 rounded-full text-xs font-mali font-semibold bg-[#f3e8ff] hover:bg-[#e9d5ff] text-[#6e5d70] border-2 border-[#847488] shadow-[0_2px_0_#847488] active:translate-y-0.5 transition-all cursor-pointer">
+            พับเก็บซอง ✕
+          </button>
+        </div>
+
+        <!-- Instant Full Letter Body -->
+        <div class="cute-scroll max-h-[42vh] overflow-y-auto pr-2 text-left">
+          <p id="ui-letter-body" class="font-mali text-base sm:text-lg text-[#5c4d5e] leading-relaxed whitespace-pre-line">
+          </p>
+        </div>
+
+        <!-- Sign-off Footer -->
+        <div class="mt-5 pt-3 border-t-2 border-dashed border-[#847488]/30 flex items-center justify-between">
+          <span class="text-base">🩷</span>
+          <p id="ui-letter-signoff" class="font-mali text-sm sm:text-base font-bold text-[#e85d94]">
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * ✏️ แก้ไขข้อความคำอวยพรและจดหมายตรงนี้ได้เลย (GIFT_DATA)
+     *    แก้เสร็จแล้วกด Save (Ctrl + S) ใน VS Code แล้วเปิดดูหน้าเว็บได้ทันทีครับ
+     * ============================================================================
+     */
+    const GIFT_DATA = {
+      dateBadge: "✨ 1 Month Anniversary ✨",
+      greetingTitle: "1  month ❤️",
+      subGreeting: "ขอบคุณที่เข้ามาเป็นความสุขของกันและกันนะ",
+      letterHeader: "ถึงเธอ 💌",
+      letterBody:
+        "สุขสันต์วันครบรอบ 1 เดือนนะ 💕\n\n" +
+        "ขอบคุณนะที่เธอเข้ามาในชีวิตของเค้า เค้าดีใจที่ได้พบเธอนะ ขอบคุณที่เข้ามาเป็นเรื่องดีดีในชีวิตของเค้านะ \n\n" +
+        "ขอให้ทุกวันของเราเต็มไปด้วยรอยยิ้ม มีเรื่องราวดี ๆ ให้จดจำ และไม่ว่าจะเจออะไร ก็ขอให้เรายังคอยรับฟังกันเสมอนะ พี่รักเธอนะ🎁✨",
+      letterSignOff: "จากพี่ไข่ตุ๋น ❤️"
+    };
+
+    /**
+     * ============================================================================
+     * 🎈 ตั้งค่าป้าย "1M ♡" เด้งสุ่มบนพื้นหลัง (เปลี่ยนเป็น 2M, 3M ในอนาคตได้ตรงนี้)
+     * ============================================================================
+     */
+    const FLOATING_BADGE_TEXT = '1M ♡';
+    const FLOATING_BADGE_INTERVAL = 1100; // ความถี่ในการเด้ง (หน่วยมิลลิวินาที)
+
+    /**
+     * ============================================================================
+     * 1. INITIALIZE TEXT CONTENT
+     * ============================================================================
+     */
+    function applyGiftContent() {
+      document.getElementById("ui-date-badge").textContent = GIFT_DATA.dateBadge;
+      document.getElementById("ui-greeting-title").textContent = GIFT_DATA.greetingTitle;
+      document.getElementById("ui-sub-greeting").textContent = GIFT_DATA.subGreeting;
+      document.getElementById("ui-letter-header").textContent = GIFT_DATA.letterHeader;
+      document.getElementById("ui-letter-body").textContent = GIFT_DATA.letterBody;
+      document.getElementById("ui-letter-signoff").textContent = GIFT_DATA.letterSignOff;
+    }
+
+    /**
+     * ============================================================================
+     * 2. HTML5 CANVAS TWINKLING PASTEL SPARKLES & STARS (#sky-canvas)
+     * ============================================================================
+     */
+    const skyCanvas = document.getElementById("sky-canvas");
+    const skyCtx = skyCanvas.getContext("2d");
+    let stars = [];
+
+    function resizeSkyCanvas() {
+      skyCanvas.width = window.innerWidth;
+      skyCanvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = [];
+      const starColors = ["#ffffff", "#ff9ec0", "#9ce0ee", "#ffe484", "#d1b3ff"];
+      const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * skyCanvas.width,
+          y: Math.random() * skyCanvas.height,
+          size: 2.2 + Math.random() * 4.2,
+          color: starColors[i % starColors.length],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.018 + Math.random() * 0.025,
+          isFourPoint: i % 2 === 0
+        });
+      }
+    }
+
+    function drawFourPointSparkle(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 1.8);
+      ctx.quadraticCurveTo(x, y, x + r * 1.8, y);
+      ctx.quadraticCurveTo(x, y, x, y + r * 1.8);
+      ctx.quadraticCurveTo(x, y, x - r * 1.8, y);
+      ctx.quadraticCurveTo(x, y, x, y - r * 1.8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateSkyCanvas() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.35 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
+        if (s.isFourPoint) {
+          drawFourPointSparkle(skyCtx, s.x, s.y, s.size, s.color, alpha);
+        } else {
+          skyCtx.save();
+          skyCtx.globalAlpha = alpha;
+          skyCtx.fillStyle = s.color;
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.size * 0.75, 0, Math.PI * 2);
+          skyCtx.fill();
+          skyCtx.restore();
+        }
+      }
+      requestAnimationFrame(animateSkyCanvas);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeSkyCanvas();
+      initStars();
+    });
+
+    /**
+     * ============================================================================
+     * 3. RANDOM POPPING "1M ♡" FLOATING BADGES IN OUTER ZONES
+     * ============================================================================
+     */
+    const badgesLayer = document.getElementById("floating-badges-layer");
+    const badgeColors = ["#ff9ec0", "#9ce0ee", "#ffe484"];
+    let badgeColorIdx = 0;
+
+    function getOuterZonePosition() {
+      // Divide outer border into 4 safe zones around center (avoiding middle 3D box & letter card)
+      const zone = Math.floor(Math.random() * 4);
+      let xPercent, yPercent;
+
+      if (zone === 0) {
+        // Left margin zone (6% - 24%)
+        xPercent = 6 + Math.random() * 18;
+        yPercent = 12 + Math.random() * 76;
+      } else if (zone === 1) {
+        // Right margin zone (76% - 94%)
+        xPercent = 76 + Math.random() * 18;
+        yPercent = 12 + Math.random() * 76;
+      } else if (zone === 2) {
+        // Top margin zone (8% - 20%)
+        xPercent = 14 + Math.random() * 72;
+        yPercent = 8 + Math.random() * 12;
+      } else {
+        // Bottom margin zone (80% - 92%)
+        xPercent = 14 + Math.random() * 72;
+        yPercent = 80 + Math.random() * 12;
+      }
+
+      return { xPercent, yPercent };
+    }
+
+    function spawnFloating1MBadge() {
+      if (document.hidden) return;
+
+      const badge = document.createElement("div");
+      badge.className = "floating-1m-badge";
+      badge.textContent = FLOATING_BADGE_TEXT;
+
+      const { xPercent, yPercent } = getOuterZonePosition();
+      const fill = badgeColors[badgeColorIdx % badgeColors.length];
+      badgeColorIdx++;
+
+      const sizePx = window.innerWidth < 640
+        ? (22 + Math.random() * 10)
+        : (28 + Math.random() * 14);
+      const tiltEnd = (Math.random() * 28 - 14).toFixed(1) + "deg";
+      const tiltStart = (parseFloat(tiltEnd) * -0.6).toFixed(1) + "deg";
+      const durationSec = (3.1 + Math.random() * 1.1).toFixed(2) + "s";
+
+      badge.style.left = `${xPercent.toFixed(1)}%`;
+      badge.style.top = `${yPercent.toFixed(1)}%`;
+      badge.style.fontSize = `${sizePx.toFixed(0)}px`;
+      badge.style.setProperty("--badge-fill", fill);
+      badge.style.setProperty("--tilt-start", tiltStart);
+      badge.style.setProperty("--tilt-end", tiltEnd);
+      badge.style.setProperty("--float-dur", durationSec);
+
+      badgesLayer.appendChild(badge);
+
+      setTimeout(() => {
+        badge.remove();
+      }, parseFloat(durationSec) * 1000 + 100);
+    }
+
+    function startFloatingBadgesLoop() {
+      // Spawn two initial badges immediately so user sees them right away
+      spawnFloating1MBadge();
+      setTimeout(spawnFloating1MBadge, 450);
+      setInterval(spawnFloating1MBadge, FLOATING_BADGE_INTERVAL);
+    }
+
+    /**
+     * ============================================================================
+     * 4. 360-DEGREE DRAG ROTATION FOR THE 3D PASTEL GIFT BOX
+     * ============================================================================
+     */
+    const sceneEl = document.getElementById("scene-3d");
+    const pivotEl = document.getElementById("box-pivot");
+
+    let rotX = -14;
+    let rotY = -24;
+    let autoSpin = true;
+    let isDragging = false;
+    let hasDragged = false;
+    let startX = 0;
+    let startY = 0;
+    let isUnwrapping = false;
+    let isOpened = false;
+
+    function updateBoxTransform() {
+      pivotEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    }
+
+    function idleRotationLoop() {
+      if (autoSpin && !isDragging && !isOpened) {
+        rotY += 0.32;
+        updateBoxTransform();
+      }
+      requestAnimationFrame(idleRotationLoop);
+    }
+
+    function onPointerStart(x, y) {
+      if (isOpened) return;
+      isDragging = true;
+      hasDragged = false;
+      startX = x;
+      startY = y;
+    }
+
+    function onPointerMove(x, y) {
+      if (!isDragging || isOpened) return;
+      const dx = x - startX;
+      const dy = y - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        hasDragged = true;
+      }
+      rotY += dx * 0.55;
+      rotX = Math.max(-55, Math.min(35, rotX - dy * 0.45));
+      startX = x;
+      startY = y;
+      updateBoxTransform();
+    }
+
+    function onPointerEnd() {
+      if (isDragging && !hasDragged && !isUnwrapping && !isOpened) {
+        startUnwrapSequence();
+      }
+      isDragging = false;
+    }
+
+    sceneEl.addEventListener("mousedown", (e) => onPointerStart(e.clientX, e.clientY));
+    window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", onPointerEnd);
+
+    sceneEl.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 0) {
+        onPointerStart(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    sceneEl.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 0) {
+        onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    sceneEl.addEventListener("touchend", onPointerEnd);
+
+    /**
+     * ============================================================================
+     * 5. 3-STEP INTERACTIVE UNWRAPPING ANIMATION & ENVELOPE REVEAL
+     * ============================================================================
+     */
+    function spawnHeartBurst() {
+      const items = ["❤️", "🩷", "💛", "🩵", "✨", "🎀"];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement("div");
+        p.className = "burst-particle";
+        p.textContent = items[i % items.length];
+        p.style.fontSize = (18 + Math.random() * 16) + "px";
+
+        const angle = (-Math.PI * 0.9) + Math.random() * (Math.PI * 0.8);
+        const dist = 110 + Math.random() * 195;
+        const tx = Math.cos(angle) * dist + (Math.random() - 0.5) * 90;
+        const ty = Math.sin(angle) * dist - 40;
+        const rot = (Math.random() - 0.5) * 90;
+
+        p.style.setProperty("--tx", `${tx.toFixed(0)}px`);
+        p.style.setProperty("--ty", `${ty.toFixed(0)}px`);
+        p.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+        p.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1750);
+      }
+    }
+
+    function startUnwrapSequence() {
+      if (isUnwrapping || isOpened) return;
+      isUnwrapping = true;
+      autoSpin = false;
+
+      rotX = -16;
+      rotY = Math.round(rotY / 360) * 360 - 18;
+      pivotEl.style.transition = "transform 0.6s ease";
+      updateBoxTransform();
+
+      const promptEl = document.getElementById("stage-prompt");
+      promptEl.classList.add("opacity-0", "translate-y-6", "pointer-events-none");
+      setTimeout(() => promptEl.classList.add("hidden"), 500);
+
+      // STEP 1: Box wiggles, pink 3D bow unties & floats up, ribbons peel away
+      sceneEl.classList.add("is-wiggling");
+      setTimeout(() => {
+        sceneEl.classList.add("bow-untied", "ribbons-peeled");
+      }, 320);
+
+      // STEP 2: 3D lid tilts open backward with warm golden-pink glow & light rays
+      setTimeout(() => {
+        sceneEl.classList.remove("is-wiggling");
+        sceneEl.classList.add("lid-open");
+      }, 950);
+
+      // STEP 3: Burst of pastel hearts & reveal Anniversary Greeting + Envelope
+      setTimeout(() => {
+        spawnHeartBurst();
+        isOpened = true;
+        isUnwrapping = false;
+        pivotEl.style.transition = "";
+
+        sceneEl.classList.add("opened-backdrop");
+
+        document.getElementById("drag-badge").classList.add("hidden");
+        const replayBtn = document.getElementById("btn-replay");
+        replayBtn.classList.remove("hidden");
+        replayBtn.classList.add("flex");
+
+        const celebEl = document.getElementById("stage-celebration");
+        celebEl.classList.remove("hidden");
+        celebEl.classList.add("flex");
+        requestAnimationFrame(() => {
+          celebEl.classList.remove("opacity-0");
+          celebEl.classList.add("opacity-100");
+        });
+      }, 1600);
+    }
+
+    function replayGiftBox() {
+      const celebEl = document.getElementById("stage-celebration");
+      celebEl.classList.remove("opacity-100");
+      celebEl.classList.add("opacity-0");
+
+      setTimeout(() => {
+        celebEl.classList.add("hidden");
+        celebEl.classList.remove("flex");
+        closeLoveLetter(true);
+      }, 450);
+
+      sceneEl.classList.remove(
+        "opened-backdrop",
+        "lid-open",
+        "bow-untied",
+        "ribbons-peeled",
+        "is-wiggling"
+      );
+
+      isOpened = false;
+      isUnwrapping = false;
+      autoSpin = true;
+
+      const replayBtn = document.getElementById("btn-replay");
+      replayBtn.classList.add("hidden");
+      replayBtn.classList.remove("flex");
+      document.getElementById("drag-badge").classList.remove("hidden");
+
+      const promptEl = document.getElementById("stage-prompt");
+      promptEl.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        promptEl.classList.remove("opacity-0", "translate-y-6", "pointer-events-none");
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 6. ENVELOPE OPEN / CLOSE (INSTANT FULL-TEXT LETTER)
+     * ============================================================================
+     */
+    function openLoveLetter() {
+      const graphic = document.getElementById("envelope-graphic");
+      const envView = document.getElementById("envelope-view");
+      const letterView = document.getElementById("letter-view");
+
+      graphic.classList.add("envelope-opening");
+      spawnHeartBurst();
+
+      setTimeout(() => {
+        envView.classList.add("hidden");
+        letterView.classList.remove("hidden");
+      }, 360);
+    }
+
+    function closeLoveLetter(instant = false) {
+      const graphic = document.getElementById("envelope-graphic");
+      const envView = document.getElementById("envelope-view");
+      const letterView = document.getElementById("letter-view");
+
+      letterView.classList.add("hidden");
+      envView.classList.remove("hidden");
+
+      if (instant) {
+        graphic.classList.remove("envelope-opening");
+      } else {
+        setTimeout(() => {
+          graphic.classList.remove("envelope-opening");
+        }, 80);
+      }
+    }
+
+    // Boot up
+    window.onload = function () {
+      applyGiftContent();
+      resizeSkyCanvas();
+      initStars();
+      animateSkyCanvas();
+      startFloatingBadgesLoop();
+      updateBoxTransform();
+      idleRotationLoop();
+    };
+  </script>
+</body>
+</html>
